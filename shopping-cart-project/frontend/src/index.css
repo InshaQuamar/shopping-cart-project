@@ -1,72 +1,602 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+    /* SHOP.CO Theme Colors */
+    --primary-color: #000000; /* Black for logo, cart icon */
+    --secondary-color: #333333; /* Dark gray for navigation links */
+    --accent-color: #70b4f7; /* Keeping a light blue for interactive elements/buttons */
+    --accent-dark-color: #4a90d9;
 
-  color-scheme: light;
-  color: #213547;
-  background-color: #ffffff;
+    --background-color: #ffffff; /* White for main background and header */
+    --text-color: #333333; /* Dark gray for general readability */
+    --light-text-color: #888888; /* Medium gray for placeholders/less prominent text */
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
+    --header-bg-color: #ffffff; /* White header background */
+    --header-text-color: var(
+        --primary-color
+    ); /* Black for header text (logo) */
+    --nav-link-color: var(--secondary-color); /* Dark gray for nav links */
+
+    --button-bg-color: var(--accent-color); /* Light blue for buttons */
+    --button-text-color: #ffffff; /* White button text */
+
+    --border-color: #e0e0e0; /* Light gray for general borders */
+    --shadow-light: rgba(0, 0, 0, 0.05); /* Lighter shadow for a cleaner look */
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.15);
+    --shadow-inset: rgba(0, 0, 0, 0.05);
+
+    /* Layout Specific Colors - Adjusted for SHOP.CO */
+    --footer-bg-color: #333333; /* Keeping dark footer for now */
+    --footer-text-color: #e0e0e0; /* Keeping light footer text for now */
+    --card-bg-color: #ffffff; /* White cards */
+
+    /* New colors for theme-specific sections - Adjusted for SHOP.CO */
+    --banner-bg-color: var(
+        --background-color
+    ); /* Assuming banner is also white now */
+    --banner-text-color: var(--text-color); /* Dark gray for banner text */
+    --login-title-color: var(--secondary-color); /* Dark gray for login title */
+
+    /* Responsive Typography Scale */
+    --font-size-base: 1rem; /* Base font size */
+    --font-size-sm: clamp(0.75rem, 0.6rem + 0.5vw, 0.875rem); /* Small text */
+    --font-size-md: clamp(
+        1rem,
+        0.9rem + 0.3vw,
+        1.125rem
+    ); /* Medium text, often body */
+    --font-size-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); /* Larger text */
+    --font-size-h1: clamp(2.5rem, 1.5rem + 4vw, 3.8rem); /* H1 heading */
+    --font-size-h2: clamp(2rem, 1.2rem + 3vw, 3rem); /* H2 heading */
+    --font-size-h3: clamp(1.5rem, 1rem + 2vw, 2.25rem); /* H3 heading */
+
+    font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.6; /* Increased line-height for better readability */
+    font-weight: 400;
+
+    color-scheme: light;
+    color: var(--text-color);
+    background-color: var(--background-color);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* Dark Mode Colors */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #7fc7af; /* Lighter teal for dark mode */
+        --primary-dark-color: #6da28d;
+        --primary-light-color: #9edfd3;
+        --accent-color: #f5cba7; /* Lighter orange for dark mode */
+        --accent-dark-color: #e4b48e;
+        --background-color: #2c3e50; /* Deep blue-gray background */
+        --text-color: #ecf0f1; /* Light gray text */
+        --button-text-color: #2c3e50; /* Darker text for light button in dark mode */
+        --border-color: #3a506b;
+        --shadow-light: rgba(0, 0, 0, 0.3);
+        --shadow-medium: rgba(0, 0, 0, 0.4);
+        --shadow-strong: rgba(0, 0, 0, 0.6);
+        --shadow-inset: rgba(0, 0, 0, 0.2);
+
+        /* Layout Specific Dark Mode Colors */
+        --header-bg-color: var(--primary-dark-color);
+        --header-text-color: var(--text-color);
+        --footer-bg-color: #222222;
+        --footer-text-color: #aaaaaa;
+        --card-bg-color: #3a506b;
+    }
 }
-a:hover {
-  color: #535bf2;
+
+/* Universal box-sizing for easier layout and styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+    min-width: 320px;
+    min-height: 100vh;
+    display: flex; /* Ensures body takes full height and children align */
+    flex-direction: column;
+    background-color: white; /* Changed from red to white */
+    background-attachment: fixed; /* Ensures background stays in place */
+    font-size: var(--font-size-md); /* Apply base font size */
+    color: var(--text-color); /* Ensure default text color for body */
 }
 
 #root {
-  width: 100%;
-  min-height: 100vh;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allows root to take all available vertical space */
 }
 
 h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+    font-size: var(--font-size-h1);
+    line-height: 1.1;
+    color: var(--primary-color); /* Headings stand out with primary color */
+    margin-bottom: 0.5em; /* Consistent spacing */
+    text-shadow: 1px 1px 2px var(--shadow-light); /* Subtle text shadow for depth */
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+    line-height: 1.2;
+    color: var(--primary-color);
+    margin-bottom: 0.4em;
+    text-shadow: 1px 1px 1px var(--shadow-light);
+}
+h3 {
+    font-size: var(--font-size-h3);
+    line-height: 1.3;
+    color: var(--primary-color);
+    margin-bottom: 0.3em;
+    text-shadow: 0.5px 0.5px 1px var(--shadow-light);
+}
+h4,
+h5,
+h6 {
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+    color: var(--primary-color);
+    margin-bottom: 0.2em;
+}
+
+a {
+    font-weight: 600; /* Bolder links for better visibility */
+    color: var(--primary-color);
+    text-decoration: none; /* No underline by default for a cleaner look */
+    transition:
+        color 0.2s ease-in-out,
+        text-decoration 0.2s ease-in-out,
+        transform 0.2s ease-in-out; /* Smooth hover transition with transform */
+}
+a:hover {
+    color: var(--primary-dark-color);
+    text-decoration: underline; /* Underline on hover for clear interaction feedback */
+    transform: translateY(-1px); /* Slight lift on hover */
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+    border-radius: 10px; /* More rounded corners for a softer, modern look */
+    border: 1px solid var(--primary-dark-color); /* Border complements the gradient */
+    padding: 0.8em 1.5em; /* Generous padding for easier clicking */
+    font-size: var(--font-size-lg); /* Slightly larger text for buttons */
+    font-weight: 600;
+    font-family: inherit;
+    /* Subtle gradient for a 3D effect */
+    background: linear-gradient(
+        180deg,
+        var(--primary-light-color) 0%,
+        var(--primary-color) 100%
+    );
+    color: var(--button-text-color);
+    cursor: pointer;
+    /* Enhanced shadow for a lifted, 3D appearance */
+    box-shadow:
+        0 4px 6px var(--shadow-light),
+        0 1px 3px var(--shadow-light);
+    transition:
+        background 0.3s ease-in-out,
+        border-color 0.3s ease-in-out,
+        color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out,
+        transform 0.3s ease-in-out; /* All-around smooth transitions with transform */
+    min-width: 120px; /* Ensure buttons are not too small on mobile */
 }
 button:hover {
-  border-color: #646cff;
+    /* Reverse gradient direction or use a darker gradient on hover */
+    background: linear-gradient(
+        180deg,
+        var(--primary-color) 0%,
+        var(--primary-dark-color) 100%
+    );
+    border-color: var(--primary-dark-color);
+    /* More pronounced shadow and slight lift on hover for interactivity */
+    box-shadow:
+        0 6px 12px var(--shadow-medium),
+        0 3px 6px var(--shadow-medium);
+    transform: translateY(-3px); /* "Pop" effect on hover */
+}
+button:active {
+    /* "Push" effect when clicked */
+    transform: translateY(0);
+    box-shadow: 0 2px 3px var(--shadow-light);
+    background: linear-gradient(
+        180deg,
+        var(--primary-dark-color) 0%,
+        var(--primary-color) 100%
+    );
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+    outline: 4px auto var(--accent-color); /* Clear focus indicator with accent color */
+    outline-offset: 3px; /* Prevents outline from overlapping button */
+    box-shadow: 0 0 0 4px rgba(112, 180, 247, 0.4); /* Glow effect on focus with new primary color */
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* Specific style for header logout button to fit context */
+
+/* General styles for input fields for consistency and better UX */
+input,
+select,
+textarea {
+    padding: 0.8em;
+    border: 1px solid var(--border-color);
+    border-radius: 6px; /* Slightly rounded corners for inputs */
+    font-family: inherit;
+    font-size: var(--font-size-md); /* Responsive font size for inputs */
+    color: var(--text-color);
+    background-color: var(
+        --card-bg-color
+    ); /* Inputs can have card background for contrast */
+    /* Subtle inset shadow to make inputs appear recessed */
+    box-shadow: inset 0 1px 2px var(--shadow-inset);
+    transition:
+        border-color 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out;
+    width: 100%; /* Make inputs fluidly fill their container */
+    max-width: 400px; /* Prevent inputs from becoming too wide on large screens */
+}
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none; /* Remove default browser outline */
+    border-color: var(--primary-color);
+    /* Custom focus ring with a slight lift appearance */
+    box-shadow:
+        inset 0 1px 2px var(--shadow-inset),
+        0 0 0 3px rgba(112, 180, 247, 0.3); /* Custom focus ring with new primary color */
+}
+
+/* Placeholder text styling */
+::placeholder {
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+/* ======================================================= */
+/* Professional Webpage Structure & Design */
+/* ======================================================= */
+
+/* Header Styles */
+.header {
+    background-color: var(--header-bg-color); /* White background for SHOP.CO */
+    color: var(--text-color); /* General text color */
+    padding: 1rem 3rem; /* Adjusted padding for SHOP.CO */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0; /* Subtle border at the bottom */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem; /* Larger font size for brand */
+    font-weight: 900; /* Extra bold for SHOP.CO */
+    color: var(--primary-color); /* Black color for logo */
+    text-decoration: none;
+    text-transform: uppercase; /* For SHOP.CO style */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem; /* Increased gap for SHOP.CO nav */
+    align-items: center;
+    margin-left: 2rem; /* Space from logo */
+}
+
+.nav-links a {
+    color: var(--nav-link-color); /* Dark gray for nav links */
+    font-size: var(--font-size-md); /* Standard font size */
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0; /* Remove padding */
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color); /* Black on hover */
+    text-decoration: none;
+    transform: none; /* Remove previous transform */
+}
+
+.nav-links a .dropdown-arrow {
+    display: inline-block;
+    margin-left: 0.4em;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid var(--nav-link-color);
+    transition: border-top-color 0.2s ease;
+}
+
+.nav-links a:hover .dropdown-arrow {
+    border-top-color: var(--primary-color);
+}
+
+/* Main Content Container */
+.main-content {
+    flex-grow: 1; /* Allows main content to fill available space */
+    padding: 2rem;
+    max-width: 1200px; /* Max width for content on large screens */
+    margin: 0 auto; /* Center the content */
+    width: 100%; /* Ensure it takes full width when smaller */
+    background-color: var(--background-color); /* Apply main background color */
+}
+
+/* Card/Product Item Styles (Example for future use) */
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 8px var(--shadow-light);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow-medium);
+}
+
+/* Placeholder for product image within a card */
+.product-image {
+    width: 100%;
+    height: 200px; /* Example fixed height for images */
+    background-color: var(--border-color); /* Placeholder background */
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    font-size: var(--font-size-lg);
+    object-fit: cover; /* Ensures images fill container without distortion */
+}
+
+/* Footer Styles */
+.footer {
+    background-color: var(--footer-bg-color);
+    color: var(--footer-text-color);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    box-shadow: 0 -2px 5px var(--shadow-light); /* Subtle shadow above footer */
+    margin-top: auto; /* Pushes footer to the bottom */
+}
+
+.footer a {
+    color: var(--footer-text-color);
+    text-decoration: underline;
+}
+
+.footer a:hover {
+    color: var(--primary-light-color);
+}
+
+/* Header Actions (Search and Cart) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* Maintain gap for remaining items if more are added */
+    margin-left: auto; /* Push actions to the right */
+}
+
+.cart-icon-container {
+    font-size: 1.5rem; /* Adjust size of cart icon */
+    color: var(--primary-color); /* Black cart icon */
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.cart-icon-container:hover {
+    color: var(--accent-color); /* Light blue on hover */
+}
+
+/* ======================================================= */
+/* Media Queries for broader responsiveness adjustments */
+/* ======================================================= */
+
+/* Small devices (e.g., phones, up to 600px) */
+@media (max-width: 600px) {
+    :root {
+        --font-size-base: 0.9rem; /* Slightly smaller base font on small screens */
+    }
+
+    body {
+        padding: 0; /* Remove global padding to let components manage it */
+    }
+
+    .header {
+        flex-direction: column; /* Stack logo and nav vertically */
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        margin-top: 1rem;
+        flex-direction: column; /* Stack nav links vertically */
+        gap: 0.5rem; /* Closer spacing */
+    }
+
+    .nav-links a {
+        padding: 0.5rem;
+        display: block; /* Make links full width */
+    }
+
+    .main-content {
+        padding: 1rem; /* Adjust content padding */
+    }
+
+    button {
+        padding: 0.7em 1.2em; /* Adjust button padding */
+        font-size: var(--font-size-md); /* Ensure button text scales */
+        min-width: unset; /* Allow buttons to be narrower if needed */
+        width: 100%; /* Make buttons full width in smaller containers */
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 0.7em;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .button-header-logout {
+        width: auto; /* Reset width for header button */
+        margin-top: 0.5rem; /* Add some spacing */
+    }
+}
+
+/* Medium devices (e.g., tablets, 601px to 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+    .header {
+        padding: 1rem 1.5rem;
+    }
+
+    .main-content {
+        padding: 1.5rem;
+    }
+}
+
+/* Large devices (e.g., desktops, 901px and up) - Current defaults are largely for this */
+@media (min-width: 901px) {
+    body {
+        padding: 0; /* Let main-content handle padding */
+    }
+}
+
+/* MyBucket Theme Specific Styles for post-login sections */
+
+.banner-section {
+    background-color: var(--banner-bg-color); /* Dark blue background */
+    color: var(--banner-text-color); /* Light green text */
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 10px;
+    margin: 2rem auto;
+    max-width: 900px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.banner-title {
+    font-size: var(--font-size-h1);
+    color: var(--banner-text-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.banner-text {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.login-container {
+    background-color: var(
+        --card-bg-color
+    ); /* White background for login form */
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 400px;
+    box-shadow: 0 4px 8px var(--shadow-medium);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.login-title {
+    font-size: var(--font-size-h2);
+    color: var(--login-title-color); /* Greenish-blue from header */
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: calc(100% - 1.6em); /* Adjust for padding */
+    padding: 0.8em;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: var(--font-size-md);
+}
+
+.login-button {
+    background: var(--primary-color); /* Light blue button from Figma */
+    color: var(--new-button-text-color); /* White text */
+    border: none;
+    padding: 0.8em 1.5em;
+    border-radius: 10px;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px var(--shadow-light);
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+.login-button:hover {
+    background: var(--primary-dark-color); /* Darker blue on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px var(--shadow-medium);
+}
+
+.product-category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.product-category-card {
+    background-color: var(--card-bg-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 8px var(--shadow-light);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow-medium);
+}
+
+.product-category-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.product-category-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--primary-color);
 }
